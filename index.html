@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172e28">
+  <meta name="description" content="A local-first shift handover board for operational follow-ups.">
+  <title>ShiftRelay | Handover board</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="shell brand">
+      <div class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14m-4-4 4 4-4 4M20 16H6m4-4-4 4 4 4"/></svg></div>
+      <span>ShiftRelay</span>
+      <span class="divider"></span>
+      <span class="workspace">Operations workspace</span>
+      <span class="local" title="This board is only saved on this browser"><i></i> Local workspace</span>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="intro" aria-labelledby="heading">
+      <p class="eyebrow"><span></span> SHIFT OPERATIONS</p>
+      <h1 id="heading">Handover board</h1>
+      <p class="lede">Give the next shift a clear starting point.</p>
+    </section>
+    <p class="demo"><span aria-hidden="true">◈</span> Starts with fictional notes. Changes stay in this browser and aren’t synced to a team.</p>
+    <div class="stats" aria-label="Board totals">
+      <div class="stat"><span class="stat-icon active-icon" aria-hidden="true">◎</span><div><p>Open follow-ups</p><strong id="open-count">0</strong></div></div>
+      <div class="stat"><span class="stat-icon high-icon" aria-hidden="true">!</span><div><p>High priority</p><strong id="high-count">0</strong></div></div>
+      <div class="stat"><span class="stat-icon done-icon" aria-hidden="true">✓</span><div><p>Done</p><strong id="done-count">0</strong></div></div>
+    </div>
+    <div class="columns">
+      <section class="panel queue" aria-labelledby="queue-heading">
+        <header class="panel-title">
+          <div><p class="eyebrow">INCOMING SHIFT</p><h2 id="queue-heading">Follow-up queue</h2></div>
+          <button type="button" class="button secondary" id="brief-button">View brief <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4m-6 0h6v6"/></svg></button>
+        </header>
+        <div class="filters">
+          <div class="pills" role="group" aria-label="Filter by status">
+            <button data-filter="open" type="button" aria-pressed="true">Open</button>
+            <button data-filter="done" type="button" aria-pressed="false">Done</button>
+            <button data-filter="all" type="button" aria-pressed="false">All</button>
+          </div>
+          <label class="sr-only" for="priority-filter">Filter by priority</label>
+          <select id="priority-filter"><option value="all">All priorities</option><option value="high">High priority</option><option value="normal">Normal priority</option><option value="low">Low priority</option></select>
+        </div>
+        <ul id="notes" class="notes" aria-label="Follow-up notes"></ul>
+        <p id="empty" hidden>No notes match these filters.</p>
+      </section>
+      <section class="panel compose" aria-labelledby="compose-heading">
+        <header class="panel-title"><div><p class="eyebrow">OUTGOING SHIFT</p><h2 id="compose-heading">Add a note</h2></div><span class="write-icon" aria-hidden="true">＋</span></header>
+        <p class="sub">Write what happened and what the next shift should do.</p>
+        <form id="note-form">
+          <label for="title">Title</label>
+          <input id="title" name="title" maxlength="80" placeholder="e.g. Check chilled delivery" required>
+          <label for="details">Next action</label>
+          <textarea id="details" name="details" maxlength="360" rows="4" placeholder="Add a clear, actionable next step…" required></textarea>
+          <label for="priority">Priority</label>
+          <select id="priority" name="priority"><option value="normal" selected>Normal priority</option><option value="high">High priority</option><option value="low">Low priority</option></select>
+          <button type="submit" class="button primary">Add to handover <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+    </div>
+    <p class="feedback" id="status" role="status" aria-live="polite"></p>
+    <footer><span>SHIFTRELAY / HANDOVER BOARD</span><span>Portfolio demo · Fictional data</span></footer>
+  </main>
+  <dialog id="brief-dialog" aria-labelledby="brief-title">
+    <div class="panel-title"><div><p class="eyebrow">READY TO SHARE</p><h2 id="brief-title">Shift brief</h2></div><button class="button secondary" type="button" id="close-brief">Close</button></div>
+    <p class="sub">Open items, highest priority first. Check for sensitive details before sharing.</p>
+    <label class="sr-only" for="brief-text">Plain text shift brief</label>
+    <textarea id="brief-text" rows="11" readonly></textarea>
+    <div class="brief-actions"><button class="button primary" type="button" id="copy-brief">Copy brief</button><span id="copy-status" role="status"></span></div>
+  </dialog>
+</body>
+</html>
