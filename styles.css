@@ -62,6 +62,7 @@ h2 { font-size: 23px; letter-spacing: -.044em; line-height: 1.16; margin-top: 3p
 .time { color: var(--muted); font-size: 11px; }
 .note h3 { font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
 .note-detail { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; margin: 3px 0 4px; white-space: pre-wrap; }
+.note-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .note-button { min-height: 30px; border: 0; background: none; color: #226148; font-size: 12px; font-weight: 720; padding: 3px 5px; margin-left: -5px; border-radius: 4px; }
 .note-button:hover { background: #e9f3e7; }
 .completed h3 { text-decoration: line-through; text-decoration-thickness: 1px; }
@@ -80,6 +81,8 @@ footer { display: flex; justify-content: space-between; align-items: start; gap:
 footer span:first-child { font-size: 9px; letter-spacing: .12em; font-weight: 750; }
 dialog { max-width: min(560px,calc(100% - 24px)); width: 100%; padding: 18px; box-shadow: 0 12px 60px #162e3838; }
 dialog::backdrop { background: #152b2470; }
+#edit-dialog .primary { margin-top: 0; }
+#edit-dialog h2 { margin-bottom: 12px; }
 dialog textarea { width: 100%; }
 .brief-actions { display: flex; gap: 8px; align-items: center; margin-top: 7px; color: var(--muted); font-size: 12px; }
 .sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

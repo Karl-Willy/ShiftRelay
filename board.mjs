@@ -48,6 +48,15 @@ export function toggleNote(notes, id) {
   return notes.map(note => note.id === id ? {...note, done: !note.done} : note);
 }
 
+export function editNote(notes, id, {title, details, priority}) {
+  const current = notes.find(note => note.id === id);
+  if (!current) return null;
+  // Editing the handover text shouldn't reopen the note or reset its place in the queue.
+  const edited = {...current, title: title.trim(), details: details.trim(), priority};
+  if (!isNote(edited)) return null;
+  return notes.map(note => note.id === id ? edited : note);
+}
+
 export function briefFor(notes) {
   const open = visibleNotes(notes, 'open');
   if (!open.length) return 'Shift handover\n\nNo open follow-ups.';

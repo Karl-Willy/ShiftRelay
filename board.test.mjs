@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { briefFor, initialNotes, isNote, readNotes, summarize, toggleNote, visibleNotes } from './board.mjs';
+import { briefFor, editNote, initialNotes, isNote, readNotes, summarize, toggleNote, visibleNotes } from './board.mjs';
 
 test('example board: 3 open, including 1 high priority, and 1 done', () => {
   assert.deepEqual(summarize(initialNotes), {open: 3, high: 1, done: 1});
@@ -32,4 +32,21 @@ test('the brief excludes completed items and puts high priority first', () => {
   assert.ok(brief.indexOf('[HIGH]') < brief.indexOf('[NORMAL]'));
   assert.doesNotMatch(brief, /Print checklist/);
   assert.match(briefFor([]), /No open follow-ups/);
+});
+
+test('editing only updates the title, next action and priority', () => {
+  const original = initialNotes[3];
+  const updated = editNote(initialNotes, original.id,
+    {title: ' New checklist ', details: ' Print two copies ', priority: 'high'});
+  assert.deepEqual(updated[3], {...original, title: 'New checklist', details: 'Print two copies', priority: 'high'});
+  assert.equal(initialNotes[3], original);
+  assert.equal(updated[0], initialNotes[0]);
+  assert.deepEqual(readNotes(JSON.stringify(updated)), updated);
+});
+
+test('editing rejects missing notes, blank text and invalid priorities', () => {
+  const draft = {title: 'New title', details: 'New action', priority: 'high'};
+  assert.equal(editNote(initialNotes, 'missing', draft), null);
+  assert.equal(editNote(initialNotes, 'demo-1', {...draft, details: '   '}), null);
+  assert.equal(editNote(initialNotes, 'demo-1', {...draft, priority: 'urgent'}), null);
 });
